@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14182b"/>
+      <stop offset="100%" stop-color="#08090f"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff2e63"/>
+      <stop offset="52%" stop-color="#c026d3"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#ff5c8a" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ff2e63" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <circle cx="256" cy="240" r="190" fill="url(#glow)"/>
+  <path
+    d="M276 76c14 54-16 86-16 118 0 18 12 30 28 30 24 0 38-28 34-66 42 36 68 88 68 144 0 74-60 134-134 134S122 376 122 302c0-66 44-124 102-156-6 34 8 54 24 54 18 0 28-18 28-44 0-28-12-56 0-80z"
+    fill="url(#flame)"
+  />
+  <path
+    d="M256 382c-34 0-62-26-62-60 0-26 16-48 40-62 0 18 10 28 22 28 14 0 22-12 22-28 24 16 40 38 40 62 0 34-28 60-62 60z"
+    fill="#fff5f7"
+    opacity="0.92"
+  />
+</svg>
