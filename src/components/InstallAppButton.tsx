@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Download, Share, Smartphone, X } from 'lucide-react';
 
 interface BeforeInstallPromptEvent extends Event {
@@ -66,65 +67,67 @@ export function InstallAppButton() {
         <span className="hide-xs">Install App</span>
       </button>
 
-      {showGuide && (
-        <div
-          className="modal-backdrop"
-          onClick={() => setShowGuide(false)}
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-            <div className="modal-header">
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <Smartphone size={20} color="#ff6b91" />
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 800 }}>
-                  Install AniCrush as an App
-                </h3>
+      {showGuide &&
+        createPortal(
+          <div
+            className="modal-backdrop"
+            onClick={() => setShowGuide(false)}
+            role="dialog"
+            aria-modal="true"
+          >
+            <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+              <div className="modal-header">
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <Smartphone size={20} color="#ff6b91" />
+                  <h3 style={{ fontSize: '1.2rem', fontWeight: 800 }}>
+                    Install AniCrush as an App
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  className="nav-pill"
+                  onClick={() => setShowGuide(false)}
+                >
+                  <X size={15} /> Close
+                </button>
               </div>
-              <button
-                type="button"
-                className="nav-pill"
-                onClick={() => setShowGuide(false)}
-              >
-                <X size={15} /> Close
-              </button>
-            </div>
 
-            <div className="install-steps">
-              <div className="install-step">
-                <strong>Windows / Mac (Chrome or Edge)</strong>
-                <p>
-                  Click the <strong>Install icon</strong> on the right side of
-                  the address bar (or open the browser menu →{' '}
-                  <em>Apps → Install AniCrush</em>) to launch it in its own
-                  standalone app window.
-                </p>
-              </div>
-              <div className="install-step">
-                <strong>
-                  iPhone / iPad (Safari){' '}
-                  <Share
-                    size={13}
-                    style={{ display: 'inline', verticalAlign: '-2px' }}
-                  />
-                </strong>
-                <p>
-                  Tap the <strong>Share</strong> button at the bottom of Safari,
-                  then tap <strong>Add to Home Screen</strong>.
-                </p>
-              </div>
-              <div className="install-step">
-                <strong>Android (Chrome)</strong>
-                <p>
-                  Tap the <strong>⋮ menu</strong> →{' '}
-                  <strong>Install app</strong> or{' '}
-                  <strong>Add to Home screen</strong>.
-                </p>
+              <div className="install-steps">
+                <div className="install-step">
+                  <strong>Windows / Mac (Chrome or Edge)</strong>
+                  <p>
+                    Click the <strong>Install icon</strong> on the right side of
+                    the address bar (or open the browser menu →{' '}
+                    <em>Apps → Install AniCrush</em>) to launch it in its own
+                    standalone app window.
+                  </p>
+                </div>
+                <div className="install-step">
+                  <strong>
+                    iPhone / iPad (Safari){' '}
+                    <Share
+                      size={13}
+                      style={{ display: 'inline', verticalAlign: '-2px' }}
+                    />
+                  </strong>
+                  <p>
+                    Tap the <strong>Share</strong> button at the bottom of
+                    Safari, then tap <strong>Add to Home Screen</strong>.
+                  </p>
+                </div>
+                <div className="install-step">
+                  <strong>Android (Chrome)</strong>
+                  <p>
+                    Tap the <strong>⋮ menu</strong> →{' '}
+                    <strong>Install app</strong> or{' '}
+                    <strong>Add to Home screen</strong>.
+                  </p>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </>
   );
 }
